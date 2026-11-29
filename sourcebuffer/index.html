@@ -6,9 +6,12 @@
     <script src="script.js" defer></script>
   </head>
   <body>
-    <video controls></video>
+    <video controls aria-label="Video clip"></video>
     <div>
       <button id="load">Load</button>
+      <p id="load-status" role="status" aria-live="polite">
+        Ready to load the video.
+      </p>
     </div>
   </body>
 </html>
