@@ -11,23 +11,35 @@ body {
 }
 
 form {
-  width: 60%;
+  width: min(100%, 18rem);
   margin: 10px auto;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 8px;
+  align-items: center;
 }
 
 form input {
-  width: 55%;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 form label {
-  width: 40%;
-  margin-right: 5%;
+  min-width: 0;
 }
 
 form button {
-  width: 60%;
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+iframe {
   display: block;
-  margin: 10px auto 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
 }
 
 p {
