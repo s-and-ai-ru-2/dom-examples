@@ -1,3 +1,6 @@
+if (!window.__windowManagementApiInitialized) {
+window.__windowManagementApiInitialized = true;
+
 // Data for the sites to open
 const sites = [
   {
@@ -25,8 +28,13 @@ let popoverElem = undefined;
 
 // Array to hold references to the currently open windows
 let windowRefs = [];
+let closeMonitor = null;
+let activeScreenDetails = null;
+let screenChangeListener = null;
+let beforeUnloadListener = null;
+let openingWindows = false;
 
-// Constants to represent the width and height of the Chrome UI when calculating the window size to open 
+// Constants to represent the width and height of the Chrome UI when calculating the window size to open
 const WINDOW_CHROME_Y = 51;
 const WINDOW_CHROME_X = 1;
 
@@ -79,7 +87,7 @@ function createPopover() {
     <p>Your browser is blocking the app's popup windows. Please enable popups and then try again.
     You can do this by clicking the icon to the right of your web address bar, selecting the "Always allow..."
     option, then clicking "Done".</p>
-    
+
     <img src="popups-blocked.png" alt="Browser dialog window with title Popups blocked, showing options to allow popups or keep blocking them, with Done and Manage buttons at the bottom">
 
     <p><button id="popover-dismiss">OK, got it</button></p>
@@ -115,14 +123,33 @@ function openWindow(left, top, width, height, url) {
 }
 
 function closeAllWindows() {
-  // Loop through all window refs and close each one 
+  // Loop through all window refs and close each one
   windowRefs.forEach(windowRef => {
     windowRef.close();
   });
   windowRefs = [];
+  if (closeMonitor !== null) {
+    clearInterval(closeMonitor);
+    closeMonitor = null;
+  }
+  if (beforeUnloadListener) {
+    window.removeEventListener("beforeunload", beforeUnloadListener);
+    beforeUnloadListener = null;
+  }
+  if (activeScreenDetails && screenChangeListener) {
+    activeScreenDetails.removeEventListener("screenschange", screenChangeListener);
+    activeScreenDetails = null;
+    screenChangeListener = null;
+  }
 }
 
 async function openWindows() {
+  if (openingWindows || windowRefs.length > 0) {
+    return;
+  }
+
+  openingWindows = true;
+  try {
   const screenDetails = await window.getScreenDetails();
 
   // Return the number of screens
@@ -132,9 +159,9 @@ async function openWindows() {
     // Only one screen
     const screen1 = screenDetails.screens[0];
     // Windows will be half the width and half the height of the screen
-    // The available width of screen1, minus 2 times the horizontal browser chrome width, divided by 2 
+    // The available width of screen1, minus 2 times the horizontal browser chrome width, divided by 2
     const windowWidth = Math.floor((screen1.availWidth - 2 * WINDOW_CHROME_X) / 2);
-    // The available height of screen1, minus 2 times the horizontal browser chrome height, divided by 2 
+    // The available height of screen1, minus 2 times the horizontal browser chrome height, divided by 2
     const windowHeight = Math.floor((screen1.availHeight - 2 * WINDOW_CHROME_Y) / 2);
 
     openWindow(screen1.availLeft,
@@ -163,7 +190,7 @@ async function openWindows() {
     const screen1 = screenDetails.screens[0];
     const screen2 = screenDetails.screens[1];
     // Windows will be a third the width and the full height of the screen
-    // The available width of screen1, minus 3 times the horizontal browser chrome width, divided by 3 
+    // The available width of screen1, minus 3 times the horizontal browser chrome width, divided by 3
     const windowWidth = Math.floor((screen1.availWidth - 3 * WINDOW_CHROME_X) / 3);
     // The available height of screen1, minus the vertical browser chrome width
     const windowHeight = Math.floor(screen1.availHeight - WINDOW_CHROME_Y);
@@ -196,22 +223,26 @@ async function openWindows() {
   // Check whether one of our popup windows has been closed
   // If so, close them all
 
-  const closeMonitor = setInterval(checkWindowClose, 250);
+  if (windowRefs.length === 0) {
+    return;
+  }
+  closeMonitor = setInterval(checkWindowClose, 250);
 
   function checkWindowClose() {
     if (windowRefs.some(windowRef => windowRef.closed)) {
       closeAllWindows();
-      clearInterval(closeMonitor);
     }
   }
 
   // Also close our popup windows if the main app window is closed
 
-  window.addEventListener("beforeunload", () => {
+  beforeUnloadListener = () => {
     closeAllWindows();
-  });
+  };
+  window.addEventListener("beforeunload", beforeUnloadListener);
 
-  screenDetails.addEventListener("screenschange", () => {
+  activeScreenDetails = screenDetails;
+  screenChangeListener = () => {
     // If the new number of screens is different to the old number of screens, report the difference
     if (screenDetails.screens.length !== noOfScreens) {
       console.log(
@@ -225,5 +256,10 @@ async function openWindows() {
       closeAllWindows();
       openWindows();
     }
-  });
+  };
+  screenDetails.addEventListener("screenschange", screenChangeListener);
+  } finally {
+    openingWindows = false;
+  }
+}
 }

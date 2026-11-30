@@ -1,0 +1,11 @@
+{
+  "name": "dom-examples-course-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:r55-t034": "node r55-t034.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}
