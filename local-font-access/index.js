@@ -24,6 +24,7 @@ async function populatefonts() {
 
     selectElem.addEventListener("change", applyFont);
     applyFont();
+    selectElem.focus();
   } catch (err) {
     console.error(err.name, err.message);
     startButton.textContent = "Get your local fonts";

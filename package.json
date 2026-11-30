@@ -1,0 +1,14 @@
+{
+  "name": "dom-examples-coursework",
+  "version": "1.0.0",
+  "description": "Code examples that accompany various MDN DOM and Web API documentation pages.",
+  "private": true,
+  "scripts": {
+    "test:t021": "node tests/course/r55-t021.mjs"
+  },
+  "license": "CC0-1.0",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}
