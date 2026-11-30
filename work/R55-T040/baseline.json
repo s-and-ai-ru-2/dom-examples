@@ -1,0 +1,8 @@
+{
+  "supported": true,
+  "tooltipAfterHover": "Stock to move: 2",
+  "afterClick": {
+    "keepFirst": "🥕 Carrots (7)",
+    "sellFirst": "🥕 Carrots (2)"
+  }
+}
