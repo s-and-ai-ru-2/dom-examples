@@ -1,0 +1,13 @@
+{
+  "desktop": {
+    "activeElementTag": "BODY",
+    "canvasWidth": 642,
+    "docScrollWidth": 1280,
+    "viewportWidth": 1280,
+    "hasAnimations": 0
+  },
+  "mobile": {
+    "docScrollWidth": 642,
+    "viewportWidth": 375
+  }
+}

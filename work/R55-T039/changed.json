@@ -1,0 +1,55 @@
+{
+  "task": "R55-T039",
+  "page": "pointer-lock/index.html",
+  "toolVersions": {
+    "node": "v26.13.1",
+    "playwright": "^1.59.1",
+    "browser": "159.0.8154.6"
+  },
+  "inputs": {
+    "viewports": [
+      "1280x720",
+      "375x667"
+    ],
+    "reducedMotion": "reduce"
+  },
+  "expected": {
+    "animationCount": 0,
+    "activeTag": "CANVAS",
+    "focusOutlineVisible": true,
+    "noHorizontalOverflow": true
+  },
+  "actual": {
+    "desktop": {
+      "reducedMotionMatched": true,
+      "animationCount": 0,
+      "activeTag": "CANVAS",
+      "focusVisibleMatches": true,
+      "outlineStyle": "solid",
+      "outlineWidthPx": 3,
+      "hasTracker": true,
+      "infoVisible": true,
+      "canvasVisible": true,
+      "docScrollWidth": 1280,
+      "viewportWidth": 1280,
+      "trackerText": "X position: 150, Y position: 146"
+    },
+    "mobile": {
+      "reducedMotionMatched": true,
+      "animationCount": 0,
+      "activeTag": "CANVAS",
+      "focusVisibleMatches": true,
+      "outlineStyle": "solid",
+      "outlineWidthPx": 3,
+      "hasTracker": true,
+      "infoVisible": true,
+      "canvasVisible": true,
+      "docScrollWidth": 375,
+      "viewportWidth": 375,
+      "trackerText": "X position: 603, Y position: 185"
+    },
+    "pageErrors": [],
+    "consoleErrors": []
+  },
+  "passed": true
+}
