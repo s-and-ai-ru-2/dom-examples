@@ -1,0 +1,25 @@
+{
+  "task": "R55-T031",
+  "phase": "baseline",
+  "timestamp": "2026-11-30T11:01:03.948Z",
+  "input": {
+    "page": "screen-wake-lock-api/index.html",
+    "testCommand": "node tests/course/r55-t031.mjs --baseline",
+    "browser": "Playwright Chromium, fresh browser context, headless",
+    "api": "navigator.wakeLock stubbed; request, system release, and release event behavior recorded"
+  },
+  "toolVersions": {
+    "node": "v24.22.3",
+    "playwright": "1.65.1",
+    "chromium": "not launched"
+  },
+  "checks": [],
+  "result": "failed",
+  "failure": {
+    "name": "Error",
+    "message": "browserType.launch: Target page, context or browser has been closed",
+    "browserDiagnostic": "  - [pid=2761][err] [1130/163103.765647:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.2761: Permission denied (1100)",
+    "expected": "Playwright Chromium launches so the recorded keyboard assertions can run",
+    "actual": "Chromium terminated before creating a browser context in this restricted macOS process environment"
+  }
+}
