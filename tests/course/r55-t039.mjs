@@ -85,8 +85,8 @@ async function checkViewport(browser, baseUrl, width, height, pageErrors, consol
     };
   });
 
-  // Verify stubbed pointer lock + mousemove updates #tracker
-  await page.click("canvas");
+  // Verify stubbed pointer lock via Enter key + mousemove updates #tracker
+  await page.keyboard.press("Enter");
   await page.mouse.move(100, 100);
   const trackerText = await page.locator("#tracker").textContent();
 

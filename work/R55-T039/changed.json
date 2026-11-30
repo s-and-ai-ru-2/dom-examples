@@ -32,7 +32,7 @@
       "canvasVisible": true,
       "docScrollWidth": 1280,
       "viewportWidth": 1280,
-      "trackerText": "X position: 150, Y position: 146"
+      "trackerText": "X position: 50, Y position: 50"
     },
     "mobile": {
       "reducedMotionMatched": true,
@@ -46,7 +46,7 @@
       "canvasVisible": true,
       "docScrollWidth": 375,
       "viewportWidth": 375,
-      "trackerText": "X position: 603, Y position: 185"
+      "trackerText": "X position: 50, Y position: 50"
     },
     "pageErrors": [],
     "consoleErrors": []

@@ -54,8 +54,8 @@ function canvasDraw() {
 
 canvasDraw();
 
-canvas.addEventListener("click", async () => {
-  if(!document.pointerLockElement) {
+async function lockPointer() {
+  if (!document.pointerLockElement) {
     try {
       await canvas.requestPointerLock({
         unadjustedMovement: true,
@@ -68,6 +68,14 @@ canvas.addEventListener("click", async () => {
         throw error;
       }
     }
+  }
+}
+
+canvas.addEventListener("click", lockPointer);
+canvas.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    lockPointer();
   }
 });
 
