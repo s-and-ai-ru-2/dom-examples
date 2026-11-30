@@ -44,11 +44,14 @@ h2 {
   position: relative;
   border: 1px solid gray;
   border-radius: 4px;
-  padding: 0.5rem;
+  padding: 1.5rem 0.5rem 0.5rem;
   margin: 2em 0;
   white-space: pre;
   font-family: monospace;
   min-height: 2rem;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
 }
 
 #console::before {
@@ -58,6 +61,16 @@ h2 {
   top: 0;
   left: 0.1em;
   background: white;
+}
+
+label {
+  display: block;
+  margin: 0.5rem 0;
+}
+
+dialog {
+  max-width: calc(100vw - 2rem);
+  box-sizing: border-box;
 }
 
 :focus {
