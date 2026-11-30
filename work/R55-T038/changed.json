@@ -1,0 +1,36 @@
+{
+  "task": "R55-T038",
+  "page": "media-session/index.html",
+  "companionPage": "media-session/text-companion.html",
+  "toolVersions": {
+    "node": "v26.13.1",
+    "playwright": "^1.59.1",
+    "browser": "159.0.8154.6"
+  },
+  "inputs": {
+    "payload": "<img src=x onerror=\"window.__xssExecuted=true\"> & <b>bold</b>"
+  },
+  "expected": {
+    "renderedAsPlainText": "<img src=x onerror=\"window.__xssExecuted=true\"> & <b>bold</b>",
+    "childElementCount": 0,
+    "xssExecuted": false
+  },
+  "actual": {
+    "mainPageState": {
+      "title": "Media Session Demo",
+      "hasPlaylist": true,
+      "hasAudio": true,
+      "hasStatus": true,
+      "statusDisplay": "grid",
+      "initialHeading": "No track is playing"
+    },
+    "companionResult": {
+      "textContent": "<img src=x onerror=\"window.__xssExecuted=true\"> & <b>bold</b>",
+      "childElementCount": 0,
+      "xssExecuted": false
+    },
+    "pageErrors": [],
+    "consoleErrors": []
+  },
+  "passed": true
+}

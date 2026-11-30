@@ -1,0 +1,13 @@
+{
+  "title": "Media Session Demo",
+  "hasPlaylist": true,
+  "hasAudio": true,
+  "hasStatus": true,
+  "statusHeading": "No track is playing",
+  "ddValues": [
+    "N/A",
+    "N/A",
+    "N/A"
+  ],
+  "hasTextInput": false
+}
