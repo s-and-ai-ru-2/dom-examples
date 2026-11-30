@@ -1,0 +1,31 @@
+{
+  "task": "R55-T040",
+  "page": "interest-invokers/stock-moving/index.html",
+  "toolVersions": {
+    "node": "v26.13.1",
+    "playwright": "^1.59.1",
+    "browser": "159.0.8154.6"
+  },
+  "inputs": {
+    "mutation": "Removed btnTooltip.addEventListener('interest', incrementStock) in temporary route fixture"
+  },
+  "expected": {
+    "validPagePasses": true,
+    "mutatedFixtureFails": true
+  },
+  "actual": {
+    "validObservation": {
+      "tooltipText": "Stock to move: 1",
+      "movedCount": 1,
+      "afterClick": {
+        "keepFirstStock": 8,
+        "sellFirstText": "🥕 Carrots (1)",
+        "sellFirstStock": 1
+      }
+    },
+    "mutationFailureMessage": "page.waitForFunction: Timeout 30000ms exceeded.",
+    "pageErrors": [],
+    "consoleErrors": []
+  },
+  "passed": true
+}
