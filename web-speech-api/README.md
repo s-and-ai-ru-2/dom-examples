@@ -33,3 +33,14 @@ Press the button to load an audio file, run speech recognition on it, and output
 [Run synthesis demo live](https://mdn.github.io/dom-examples/web-speech-api/speak-easy-synthesis/)
 
 Type words in the input then submit the form to hear it spoken. You can also select the different voices available on the system, and alter the rate and pitch.
+
+## Responsive layout check
+
+From the repository root, install the pinned test dependency and run the Playwright check:
+
+```sh
+npm install --prefix tests/course
+node tests/course/r55-t032.mjs
+```
+
+The check serves this example locally and verifies content order, horizontal overflow, and link visibility at 360×800 and 1280×800. It saves viewport screenshots and run details under `work/R55-T032/`.
