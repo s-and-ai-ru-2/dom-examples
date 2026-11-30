@@ -1,0 +1,13 @@
+{
+  "title": "Cross-document view transition example: Page 1",
+  "linkText": "Go to page 2",
+  "linkHref": "page2.html",
+  "imgAlt": "A suspension bridge spanning a river, with a cityscape on the other side.",
+  "imgComplete": true,
+  "imgNaturalWidth": 1400,
+  "hasFallbackNotice": false,
+  "supportsViewTransitionSelector": true,
+  "hasPageReveal": true,
+  "hasCSSViewTransitionRule": true,
+  "navigatedTitle": "Cross-document view transition example: Page 2"
+}

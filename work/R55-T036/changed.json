@@ -1,0 +1,45 @@
+{
+  "task": "R55-T036",
+  "page": "view-transitions/mpa/index.html",
+  "toolVersions": {
+    "node": "v26.13.1",
+    "playwright": "^1.59.1",
+    "browser": "159.0.8154.6"
+  },
+  "inputs": {
+    "supportedPath": "Native Chromium CSS.supports + CSSViewTransitionRule + onpagereveal",
+    "unsupportedPath": "Stubbed CSS.supports('*view-transition*')=false, deleted CSSViewTransitionRule & onpagereveal"
+  },
+  "expected": {
+    "supportedStatusState": "supported",
+    "unsupportedStatusState": "unsupported",
+    "navigationWorksInBoth": true
+  },
+  "actual": {
+    "supportedState": {
+      "title": "Cross-document view transition example: Page 1",
+      "linkHref": "page2.html",
+      "linkText": "Go to page 2",
+      "imgAlt": "A suspension bridge spanning a river, with a cityscape on the other side.",
+      "imgComplete": true,
+      "imgNaturalWidth": 1400,
+      "imgObjectFit": "cover",
+      "statusState": "supported",
+      "statusText": "Cross-document view transitions are supported."
+    },
+    "page2Title": "Cross-document view transition example: Page 2",
+    "unsupportedState": {
+      "statusState": "unsupported",
+      "statusText": "Cross-document view transitions are not supported in this browser; using standard page navigation.",
+      "statusVisible": true,
+      "linkHref": "page2.html"
+    },
+    "fallbackPage2State": {
+      "title": "Cross-document view transition example: Page 2",
+      "statusState": "unsupported"
+    },
+    "pageErrors": [],
+    "consoleErrors": []
+  },
+  "passed": true
+}
