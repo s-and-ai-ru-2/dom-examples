@@ -1,0 +1,57 @@
+{
+  "task": "R55-T035",
+  "phase": "changed",
+  "timestamp": "2026-11-30T16:29:58.089Z",
+  "input": {
+    "page": "canvas/chroma-keying/index.html",
+    "command": "node tests/course/r55-t035.mjs",
+    "viewport": {
+      "width": 800,
+      "height": 600
+    },
+    "fixturePixels": [
+      101,
+      101,
+      42,
+      255,
+      100,
+      255,
+      0,
+      255,
+      255,
+      100,
+      0,
+      255,
+      255,
+      255,
+      43,
+      255
+    ],
+    "fixtures": {
+      "video": "canvas/chroma-keying/media/video.mp4",
+      "videoSha256": "ff88c19738cefc5b69c5764b2a621e560e8e4b14e3edc555803cdc08d6bd5eae",
+      "image": "canvas/chroma-keying/media/foo.png",
+      "imageSha256": "885af53dfd66857efc4e72ca0cbae81ee948fc07641186bad6fc8ab10e3e45cd"
+    },
+    "harness": "fresh browser contexts; local media/image files; stubbed video dimensions, canvas pixels, and zero-delay timer queue"
+  },
+  "baselineInspection": {
+    "behavior": "processor draws a half-size frame, removes alpha for pixels with red and green over 100 and blue under 43, then writes the result to c2",
+    "sources": "the page references only repository-local media/video.mp4 and media/foo.png"
+  },
+  "toolVersions": {
+    "node": "v24.22.3",
+    "playwright": "1.65.1",
+    "chromium": "not launched"
+  },
+  "checks": [],
+  "testCount": 1,
+  "result": "failed",
+  "failure": {
+    "name": "Error",
+    "message": "browserType.launch: Target page, context or browser has been closed",
+    "browserDiagnostic": "  - [pid=5046][err] [1130/215957.913121:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.5046: Permission denied (1100)",
+    "expected": "Chromium launches, then both fresh contexts render the expected canvas state and produce alpha values [0, 255, 255, 255]",
+    "actual": "Chromium exited before a browser context could be created because the host denied macOS bootstrap_check_in"
+  }
+}
