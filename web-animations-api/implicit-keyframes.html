@@ -23,17 +23,51 @@
       background-color: red;
       border: 10px solid black;
       border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    #illustration {
+      width: 100px;
+      height: 60px;
+      object-fit: contain;
+    }
+
+    #image-fallback {
+      max-width: 130px;
+      margin: 0;
+      padding: 4px;
+      border: 1px solid black;
+      background-color: white;
+      color: #111;
+      font: 11px/1.25 system-ui, sans-serif;
+      text-align: center;
     }
   </style>
 </head>
 
 <body>
-  <div>
-
+  <div id="animation-stage">
+    <img id="illustration" src="implicit-keyframes.svg" alt="A clockwise arrow showing the rotation animation">
+    <p id="image-fallback" role="status" hidden>Illustration unavailable. The animated box is still shown.</p>
   </div>
 
   <script>
-    const divElem = document.querySelector('div');
+    const divElem = document.querySelector('#animation-stage');
+    const illustrationElem = document.querySelector('#illustration');
+    const fallbackElem = document.querySelector('#image-fallback');
+
+    illustrationElem.addEventListener('error', () => {
+      illustrationElem.hidden = true;
+      fallbackElem.hidden = false;
+    });
+
+    illustrationElem.addEventListener('load', () => {
+      illustrationElem.hidden = false;
+      fallbackElem.hidden = true;
+    });
 
     let rotate360 = [
       { transform: 'rotate(360deg)' }
