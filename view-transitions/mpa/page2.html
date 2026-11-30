@@ -5,10 +5,14 @@
   <meta charset="utf-8">
   <title>Cross-document view transition example: Page 2</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="feature-check.js" defer></script>
 </head>
 
 <body>
-  <p><a href="index.html">Go back to page 1</a></p>
+  <p>
+    <a href="index.html">Go back to page 1</a>
+    <span class="vt-status" data-vt-status role="status" aria-live="polite"></span>
+  </p>
   <img src="images/image2.jpg" alt="A large green tropical leaf in the middle of a jungle.">
 </body>
 
