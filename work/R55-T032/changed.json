@@ -1,0 +1,34 @@
+{
+  "task": "R55-T032",
+  "phase": "changed",
+  "timestamp": "2026-11-30T11:37:54.746Z",
+  "input": {
+    "page": "web-speech-api/index.html",
+    "testCommand": "node tests/course/r55-t032.mjs",
+    "viewports": [
+      {
+        "width": 360,
+        "height": 800
+      },
+      {
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "browser": "Playwright Chromium, fresh browser context, headless"
+  },
+  "toolVersions": {
+    "node": "v24.22.3",
+    "playwright": "1.65.1",
+    "chromium": "not launched"
+  },
+  "checks": [],
+  "result": "failed",
+  "failure": {
+    "name": "Error",
+    "message": "browserType.launch: Target page, context or browser has been closed",
+    "browserDiagnostic": "  - [pid=3283][err] [1130/170754.569072:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.3283: Permission denied (1100)",
+    "expected": "Playwright Chromium launches so both viewport assertions and screenshots can run",
+    "actual": "Chromium terminated before creating a browser context in this restricted macOS process environment"
+  }
+}
