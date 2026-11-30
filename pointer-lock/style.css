@@ -10,12 +10,20 @@ html {
 
 canvas {
   display: block;
+  max-width: calc(100% - 2px);
+  height: auto;
   margin: 0 auto;
   border: 1px solid black;
 }
 
+canvas:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 4px;
+}
+
 .information {
-  width: 640px;
+  max-width: 640px;
+  width: calc(100% - 2rem);
   margin: 0 auto 50px;
 }
 
@@ -28,4 +36,11 @@ canvas {
 
 h1 {
   font-size: 200%;
+}
+
+/* This demo has no CSS animations or transitions; keep reduced-motion explicit. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
 }
