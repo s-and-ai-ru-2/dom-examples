@@ -17,14 +17,17 @@ if (localStorage.promptHistory) {
 }
 
 let session;
+let initPromise = null;
 textarea.addEventListener("focus", () => {
   if (!("LanguageModel" in window)) {
     promptOutput.innerHTML = `<span class="error">Your browser doesn't support the Prompt API!</span>`;
     return;
   }
 
-  if (!session) {
-    init();
+  if (!session && !initPromise) {
+    initPromise = init().finally(() => {
+      initPromise = null;
+    });
   }
 });
 
@@ -49,26 +52,22 @@ async function handleSubmission(e) {
     return;
   }
 
+  const controller = new AbortController();
+  const onAbort = () => {
+    controller.abort("Query aborted by user.");
+  };
+
   try {
     promptOutput.textContent = "...generating response...";
     submitBtn.disabled = true;
     abortBtn.disabled = false;
-
-    const controller = new AbortController();
-    abortBtn.addEventListener("click", () => {
-      controller.abort("Query aborted by user.");
-      submitBtn.disabled = false;
-      abortBtn.disabled = true;
-    });
+    abortBtn.addEventListener("click", onAbort, { once: true });
 
     const response = await session.prompt(textarea.value, {
       signal: controller.signal,
     });
 
     promptOutput.textContent = response;
-
-    submitBtn.disabled = false;
-    abortBtn.disabled = true;
     console.log(`${session.contextUsage}/${session.contextWindow}`);
 
     promptHistory.push({ role: "user", content: textarea.value });
@@ -76,7 +75,14 @@ async function handleSubmission(e) {
     localStorage.setItem("promptHistory", JSON.stringify(promptHistory));
     deleteBtn.disabled = false;
   } catch (e) {
-    promptOutput.innerHTML = `<span class="error">${e}</span>`;
+    const errSpan = document.createElement("span");
+    errSpan.className = "error";
+    errSpan.textContent = String(e);
+    promptOutput.replaceChildren(errSpan);
+  } finally {
+    abortBtn.removeEventListener("click", onAbort);
+    submitBtn.disabled = false;
+    abortBtn.disabled = true;
   }
 }
 
