@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media Session Safe Text Companion</title>
+  <link rel="stylesheet" href="moz.css">
+</head>
+<body>
+  <header>
+    <h1>Media Session Safe Text Companion</h1>
+  </header>
+
+  <article>
+    <p>
+      Demonstrates rendering user-provided track notes as plain text using
+      <code>textContent</code> so markup characters are never interpreted as HTML.
+    </p>
+
+    <form id="note-form">
+      <label for="track-note-input">Track note:</label>
+      <input id="track-note-input" type="text" name="note" autocomplete="off" />
+      <button type="submit">Update note</button>
+    </form>
+
+    <section id="status">
+      <h2>Rendered note</h2>
+      <p id="track-note-output" role="status" aria-live="polite">No note set.</p>
+    </section>
+  </article>
+
+  <script>
+    const form = document.querySelector("#note-form");
+    const input = document.querySelector("#track-note-input");
+    const output = document.querySelector("#track-note-output");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      output.textContent = input.value;
+    });
+  </script>
+</body>
+</html>
