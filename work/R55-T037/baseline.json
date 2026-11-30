@@ -1,0 +1,44 @@
+{
+  "task": "R55-T037",
+  "page": "websockets/index.html",
+  "toolVersions": {
+    "node": "v26.13.1",
+    "playwright": "^1.59.1",
+    "browser": "159.0.8154.6"
+  },
+  "inputs": {
+    "entryUrl": "http://127.0.0.1:8080/",
+    "wsUri": "ws://127.0.0.1:8080/"
+  },
+  "expected": {
+    "sequence": [
+      "OPENING",
+      "CONNECTED",
+      "SENT: ping: 0",
+      "RECEIVED: pong: 0",
+      "SENT: ping: 1",
+      "RECEIVED: pong: 1"
+    ],
+    "logHeightVh": 80,
+    "overflowY": "scroll"
+  },
+  "actual": {
+    "title": "WebSocket Test",
+    "heading": "WebSocket Test",
+    "logLines": [
+      "OPENING",
+      "CONNECTED",
+      "SENT: ping: 0",
+      "RECEIVED: pong: 0",
+      "SENT: ping: 1",
+      "RECEIVED: pong: 1"
+    ],
+    "logHeightPx": 594,
+    "computedHeightPx": 576,
+    "viewportHeightPx": 720,
+    "overflowY": "scroll",
+    "borderTopStyle": "solid"
+  },
+  "note": "Baseline behavior already matched specification; added walkthrough in websockets/README.md and regression check.",
+  "passed": true
+}

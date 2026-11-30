@@ -15,3 +15,20 @@ deno run --allow-net=0.0.0.0:8080 --allow-read=./index.html,./client.js,client.c
 ```
 
 You can then navigate to http://localhost:8080/ and you should see the application running.
+
+## Tested walkthrough
+
+1. **Entry point:** `websockets/index.html` (served at `http://127.0.0.1:8080/` or `http://localhost:8080/`).
+2. **Layout observation:** The `<pre id="log">` element renders with a `1px solid rgb(0, 0, 0)` border, `0.5rem` padding, `overflow: scroll`, and `height: 80vh`.
+3. **Interaction & expected output:**
+   - Immediately on load, `client.js` logs `OPENING` to `#log` and opens a `WebSocket` connection to `ws://127.0.0.1:8080/`.
+   - Once connected, `#log` appends `CONNECTED`.
+   - Every 1000 ms, the client logs `SENT: ping: <counter>` and sends `"ping"`; the server replies `"pong"`, and `#log` appends `RECEIVED: pong: <counter>` before incrementing `<counter>` (starting at `0`).
+
+## Automated regression check
+
+```bash
+cd tests/course && npm install
+cd ../..
+node tests/course/r55-t037.mjs
+```
