@@ -1,0 +1,29 @@
+{
+  "task": "R55-T034",
+  "phase": "changed",
+  "timestamp": "2026-11-30T16:22:04.069Z",
+  "input": {
+    "page": "window-management-api/index.html",
+    "command": "node tests/course/r55-t034.mjs",
+    "harness": "stubbed getScreenDetails and popup windows; real page script and local server"
+  },
+  "baselineInspection": {
+    "behavior": "the page creates one button and popover on load; each openWindows call adds a 250ms interval and anonymous beforeunload/screenschange listeners",
+    "repeatedInitialization": "re-executing the classic script redeclares top-level lexical bindings and raises a SyntaxError"
+  },
+  "toolVersions": {
+    "node": "v24.22.3",
+    "playwright": "1.65.1",
+    "chromium": "not launched"
+  },
+  "checks": [],
+  "testCount": 1,
+  "result": "failed",
+  "failure": {
+    "name": "Error",
+    "message": "browserType.launch: Target page, context or browser has been closed",
+    "browserDiagnostic": "  - [pid=4721][err] [1130/215203.876534:FATAL:base/apple/mach_port_rendezvous_mac.cc:159] Check failed: kr == KERN_SUCCESS. bootstrap_check_in org.chromium.Chromium.MachPortRendezvousServer.4721: Permission denied (1100)",
+    "expected": "Playwright Chromium launches so repeated initialization and cleanup checks can run",
+    "actual": "Chromium launch was blocked before browser context creation by the host macOS bootstrap_check_in permission"
+  }
+}
