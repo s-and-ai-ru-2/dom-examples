@@ -25,3 +25,14 @@ The related JavaScript features are as follows:
 * `animation.onremove` — allows you to run an event handler that fires when the animation is removed (i.e., put into an active replace state).
 * `animation.persist()` — when you explicitly want animations to be retained, then invoke persist().
 * `animation.replaceState` — returns the replace state of the animation. This will be active if the animation has been removed, or persisted if persist() has been invoked.
+
+## Implicit keyframes error fallback check
+
+From the repository root, install the pinned test dependency and run the Playwright check:
+
+```sh
+npm install --prefix tests/course
+node tests/course/r55-t033.mjs
+```
+
+The check fails the local illustration request, verifies the readable fallback and continued animation, then restores the SVG and verifies recovery. Run details and screenshots are saved under `work/R55-T033/`.
