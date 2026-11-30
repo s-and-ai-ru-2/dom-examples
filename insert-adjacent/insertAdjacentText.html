@@ -11,6 +11,19 @@
       input {
         margin-bottom: 0.5rem;
       }
+
+      .status {
+        min-height: 1.25rem;
+        margin-top: 0.5rem;
+      }
+
+      .status.error {
+        color: #b00020;
+      }
+
+      .status.info {
+        color: #1b5e20;
+      }
     </style>
   </head>
   <body>
@@ -23,10 +36,11 @@
       <p>This is my text</p>
     </section>
 
-    <input type="text" /><br />
+    <input type="text" aria-label="Text to insert" /><br />
     <button class="before">Insert before</button>
     <button class="after">Insert after</button>
     <button class="reset">Reset demo</button>
+    <p class="status" role="status" aria-live="polite"></p>
 
     <script>
       var beforeBtn = document.querySelector(".before");
@@ -37,18 +51,32 @@
       var initContent = para.textContent;
 
       var textInput = document.querySelector("input");
+      var statusMsg = document.querySelector(".status");
+
+      function insertText(position) {
+        if (textInput.value.trim() === "") {
+          statusMsg.textContent = "Please enter some text before inserting.";
+          statusMsg.className = "status error";
+          return;
+        }
+        para.insertAdjacentText(position, textInput.value);
+        statusMsg.textContent = "Text inserted.";
+        statusMsg.className = "status info";
+      }
 
       resetBtn.addEventListener("click", function () {
         para.textContent = initContent;
         textInput.value = "";
+        statusMsg.textContent = "";
+        statusMsg.className = "status";
       });
 
       beforeBtn.addEventListener("click", function () {
-        para.insertAdjacentText("afterbegin", textInput.value);
+        insertText("afterbegin");
       });
 
       afterBtn.addEventListener("click", function () {
-        para.insertAdjacentText("beforeend", textInput.value);
+        insertText("beforeend");
       });
     </script>
   </body>
